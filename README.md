@@ -3,26 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Astral Admin Dashboard</title>
-
+    <title>Shop Portal</title>
     <style>
-        :root {
-            --bg-color: #0b0b0f;
-            --card-bg: #1c1c25;
-            --accent-color: #ff4fd8;
-            --text-color: #ffffff;
-            --text-muted: #a0a0b0;
-            --success: #22c55e;
-            --danger: #ef4444;
-            --input-bg: #2a2a35;
-        }
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--bg-color);
-            color: var(--text-color);
+            font-family: Arial, sans-serif;
+            background: #0d0d13;
+            color: #ffffff;
             margin: 0;
-            padding: 0;
+            padding: 10px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -31,497 +19,362 @@
 
         .container {
             width: 100%;
-            max-width: 1100px;
+            max-width: 500px;
+        }
+
+        .panel {
+            background: #171724;
+            border-radius: 12px;
             padding: 20px;
-            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid #26263b;
         }
 
-        /* Auth Box (Centered Screen) */
-        .auth-box {
-            max-width: 420px;
-            margin: auto;
-            background: var(--card-bg);
-            padding: 40px 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        h1 {
+            margin: 0 0 5px 0;
+            font-size: 22px;
             text-align: center;
+            color: #00f0ff;
         }
 
-        .auth-box h1 {
-            margin-bottom: 25px;
-            font-size: 28px;
+        .sub {
+            text-align: center;
+            color: #a0a0b8;
+            font-size: 13px;
+            margin-bottom: 20px;
         }
 
-        /* Form elements */
-        input, button, select {
-            width: 100%;
-            padding: 14px;
-            margin: 10px 0;
+        .pay-box {
+            background: #1f1f33;
             border-radius: 8px;
-            border: none;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .pay-box strong {
+            color: #00f0ff;
+        }
+
+        .pay-box a {
+            color: #ff4fd8;
+            text-decoration: none;
+        }
+
+        .pay-box div {
+            margin-bottom: 8px;
+        }
+
+        label {
+            font-size: 12px;
+            color: #a0a0b8;
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #26263b;
+            background: #1f1f33;
+            color: white;
+            font-size: 13px;
             box-sizing: border-box;
-            font-size: 15px;
             outline: none;
         }
 
-        input, select {
-            background: var(--input-bg);
-            color: white;
-            transition: border 0.2s;
-            border: 2px solid transparent;
+        input:focus, select:focus, textarea:focus {
+            border-color: #00f0ff;
         }
 
-        input:focus {
-            border-color: var(--accent-color);
+        textarea {
+            resize: vertical;
+            height: 70px;
         }
 
         button {
-            background: var(--accent-color);
-            color: white;
+            background: #00f0ff;
+            color: #000000;
             font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.1s, opacity 0.2s;
-        }
-
-        button:hover { opacity: 0.9; }
-        button:active { transform: scale(0.98); }
-        button.secondary { background: #3a3a4a; }
-
-        .toggle-link {
-            color: var(--accent-color);
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
             margin-top: 15px;
-            font-size: 14px;
+            cursor: pointer;
+            border: none;
         }
 
-        /* Layout Main Panels */
-        .main-panel {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            text-align: left;
+        button:hover {
+            opacity: 0.9;
         }
 
-        .panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--input-bg);
-            padding-bottom: 20px;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .panel-header h1 { margin: 0; font-size: 26px; }
-
-        /* Stats Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--input-bg);
-            padding: 20px;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .stat-card h3 {
-            margin: 0 0 10px 0;
-            color: var(--text-muted);
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .stat-card p {
-            font-size: 32px;
-            font-weight: bold;
-            margin: 0;
-            color: var(--accent-color);
-        }
-
-        /* Content Sections */
-        .dashboard-section {
-            margin-top: 30px;
-        }
-
-        .dashboard-section h2 {
-            font-size: 20px;
-            margin-bottom: 15px;
-            color: var(--text-muted);
-        }
-
-        /* Tables styling */
-        .table-container {
-            overflow-x: auto;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 8px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
-
-        th, td {
-            padding: 14px;
-            border-bottom: 1px solid var(--input-bg);
-            font-size: 15px;
-        }
-
-        th {
-            background: rgba(255, 255, 255, 0.02);
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        /* Badges */
-        .badge {
-            padding: 4px 10px;
+        .alert {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #10b981;
+            padding: 10px;
             border-radius: 6px;
-            font-size: 12px;
-            font-weight: bold;
-            text-transform: uppercase;
+            margin-top: 15px;
+            font-size: 13px;
+            text-align: center;
+            display: none;
         }
-        .badge-in { background: rgba(34, 197, 94, 0.15); color: var(--success); }
-        .badge-out { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+        .orders-box {
+            margin-top: 20px;
+            background: #1f1f33;
+            border-radius: 8px;
+            padding: 12px;
+            display: none;
+        }
+
+        .orders-box h2 {
+            font-size: 16px;
+            margin: 0 0 10px 0;
+            color: #ff4fd8;
+        }
+
+        .order-item {
+            border-bottom: 1px solid #26263b;
+            padding: 8px 0;
+            font-size: 12px;
+        }
+
+        .order-item:last-child {
+            border: none;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
+    
+    <div class="panel" id="mainPanel">
+        <h1>Shop Portal</h1>
+        <div class="sub">Fill out the form below to order</div>
 
-    <div class="auth-box" id="authBox">
-        <div id="loginForm">
-            <h1>🌌 Astral Login</h1>
-            <input id="user" placeholder="Username">
-            <input id="pass" type="password" placeholder="Password">
-            <button onclick="login()">Login</button>
-            <br>
-            <span class="toggle-link" onclick="toggleAuth(true)">Don't have an account? Sign Up</span>
+        <div class="pay-box">
+            <div><strong>Apple Pay:</strong> 5672774259</div>
+            <div><strong>Cash App:</strong> <a href="https://cash.app/$AN5559" target="_blank">https://cash.app/$AN5559</a></div>
+            <div><strong>Venmo:</strong> <a href="https://venmo.com/u/Anthony-Navarrete-36" target="_blank">https://venmo.com/u/Anthony-Navarrete-36</a></div>
         </div>
 
-        <div id="registerForm" style="display: none;">
-            <h1>🚀 Create Account</h1>
-            <input id="regUser" placeholder="Choose Username">
-            <input id="regPass" type="password" placeholder="Choose Password">
-            <select id="regRole">
-                <option value="staff">Staff Member</option>
-                <option value="admin">Administrator</option>
+        <form id="shopForm" onsubmit="sendOrder(event)">
+            <label>Your Name</label>
+            <input type="text" id="username" placeholder="Enter your name..." required>
+
+            <label>Select Shop</label>
+            <select id="shopSelect" required>
+                <option value="">Choose a shop...</option>
+                <option value="AOTR Shop">AOTR Shop</option>
+                <option value="MM2 Shop">MM2 Shop</option>
+                <option value="GAG2 Shop">GAG2 Shop</option>
             </select>
-            <button onclick="register()">Register Profile</button>
-            <br>
-            <span class="toggle-link" onclick="toggleAuth(false)">Already have an account? Log In</span>
+
+            <label>How will you pay?</label>
+            <select id="payMethod" required>
+                <option value="Apple Pay">Apple Pay</option>
+                <option value="Cash App">Cash App</option>
+                <option value="Venmo">Venmo</option>
+            </select>
+
+            <label>What do you want to buy?</label>
+            <textarea id="itemsText" placeholder="List the items you want here..." required></textarea>
+
+            <label>Money Amount ($)</label>
+            <input type="number" id="moneyAmount" placeholder="0.00" min="0.01" step="0.01" required>
+
+            <label>Add a tip?</label>
+            <select id="tipAmount">
+                <option value="0">No tip</option>
+                <option value="1">$1.00</option>
+                <option value="2">$2.00</option>
+                <option value="5">$5.00</option>
+                <option value="10">$10.00</option>
+            </select>
+
+            <button type="submit">Submit Order</button>
+        </form>
+        
+        <div id="status" class="alert"></div>
+
+        <div class="orders-box" id="myOrdersView">
+            <h2>Your Current Orders</h2>
+            <div id="myOrdersList"></div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid #26263b;">
+            <input type="password" id="code" placeholder="Enter admin code" style="width: 140px; text-align: center; display: inline-block; padding: 6px; margin-right: 5px;">
+            <button onclick="openAdmin()" style="width: auto; padding: 6px 12px; display: inline-block; margin: 0; background: #26263b; color: white;">Admin</button>
         </div>
     </div>
 
-    <div class="main-panel" id="staffPanel" style="display:none;">
-        <div class="panel-header">
-            <div>
-                <h1 id="welcomeUser">Welcome, Staff</h1>
-                <p id="staffStatus" style="color: var(--text-muted); margin: 5px 0 0 0; font-size: 14px;">Status: Clocked Out</p>
-            </div>
-            <button class="secondary" onclick="logout()" style="width: auto; padding: 10px 20px;">Log Out</button>
-        </div>
+    <div class="panel" id="adminPanel" style="display: none;">
+        <h1>All Orders</h1>
+        <div class="sub">View everything people bought across all devices</div>
+        
+        <div id="allOrdersList" style="max-height: 300px; overflow-y: auto;"></div>
 
-        <div style="max-width: 400px; margin: 0 auto 40px auto; text-align: center;">
-            <div id="clockInArea">
-                <button onclick="clockIn()" style="background-color: var(--success); padding: 16px; font-size: 18px;">✅ Start Shift (Clock In)</button>
-            </div>
-
-            <div id="clockOutArea" style="display: none;">
-                <label style="display:block; text-align:left; margin-bottom:5px; color:var(--text-muted); font-size:14px;">Shift End Sales Report ($):</label>
-                <input id="sales" type="number" placeholder="Enter revenue total..." min="0">
-                <button onclick="clockOut()" style="background-color: var(--danger); padding: 16px; font-size: 18px;">❌ End Shift (Clock Out)</button>
-            </div>
-            <h3 id="staffResult" style="margin-top: 20px; color: var(--accent-color);"></h3>
-        </div>
-
-        <div class="dashboard-section">
-            <h2>Your Recent Shifts</h2>
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Action</th>
-                            <th>Timestamp</th>
-                            <th>Sales Reported</th>
-                        </tr>
-                    </thead>
-                    <tbody id="staffPersonalLogs"></tbody>
-                </table>
-            </div>
-        </div>
+        <button onclick="clearOrders()" style="background: #ef4444; color: white; margin-top: 15px;">Clear All Orders</button>
+        <button onclick="closeAdmin()" style="background: #26263b; color: white; margin-top: 8px;">Back to Shop</button>
     </div>
-
-    <div class="main-panel" id="adminPanel" style="display:none;">
-        <div class="panel-header">
-            <h1>🌌 Astral Admin Control Deck</h1>
-            <button class="secondary" onclick="logout()" style="width: auto; padding: 10px 20px;">Log Out</button>
-        </div>
-
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>Total Gross Revenue</h3>
-                <p id="totalSales">$0</p>
-            </div>
-            <div class="stat-card">
-                <h3>Staff On Shift</h3>
-                <p id="activeStaff">0</p>
-            </div>
-            <div class="stat-card">
-                <h3>Database Accounts</h3>
-                <p id="totalAccounts">3</p>
-            </div>
-        </div>
-
-        <div class="dashboard-section">
-            <h2>🏆 Revenue Leaderboard</h2>
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Rank</th>
-                            <th>Staff Username</th>
-                            <th>Total Sales Generated</th>
-                        </tr>
-                    </thead>
-                    <tbody id="leaderboard"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="dashboard-section">
-            <h2>📝 Live System Audit Logs</h2>
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Employee</th>
-                            <th>Action Event</th>
-                            <th>Timestamp</th>
-                            <th>Shift Sales</th>
-                        </tr>
-                    </thead>
-                    <tbody id="logs"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
 </div>
 
 <script>
-// Load Database structures safely from LocalStorage, or load defaults if empty
-let accounts = JSON.parse(localStorage.getItem('astral_accounts'));
+    // Shared object cloud ID for your specific store data relay
+    const DATA_OBJECT_ID = 'ff8081819077156f01907b9bbbbb0123';
+    const API_URL = `https://api.restful-api.dev/objects/${DATA_OBJECT_ID}`;
 
-if (!accounts) {
-    accounts = {
-        "BonelessYTX": {password:"Kingbonex15", role:"admin"},
-        "Astral": {password:"Benny1007", role:"admin"},
-        "Staff1": {password:"1234", role:"staff"},
-        "Staff2": {password:"1234", role:"staff"}
-    };
-    localStorage.setItem('astral_accounts', JSON.stringify(accounts));
-}
-
-// Ensure the specific request login details are forcefully updated into local storage
-if(accounts && (!accounts["BonelessYTX"] || accounts["BonelessYTX"].password !== "Kingbonex15")) {
-    accounts["BonelessYTX"] = {password:"Kingbonex15", role:"admin"};
-    localStorage.setItem('astral_accounts', JSON.stringify(accounts));
-}
-
-let logs = JSON.parse(localStorage.getItem('astral_logs')) || [];
-let salesData = JSON.parse(localStorage.getItem('astral_sales')) || {};
-let activeUsersArray = JSON.parse(localStorage.getItem('astral_active')) || [];
-let activeUsers = new Set(activeUsersArray);
-
-let currentUser = "";
-let currentRole = "";
-
-// Helper to save all states to localStorage
-function saveToLocalStorage() {
-    localStorage.setItem('astral_accounts', JSON.stringify(accounts));
-    localStorage.setItem('astral_logs', JSON.stringify(logs));
-    localStorage.setItem('astral_sales', JSON.stringify(salesData));
-    localStorage.setItem('astral_active', JSON.stringify(Array.from(activeUsers)));
-}
-
-function toggleAuth(showRegister) {
-    document.getElementById("loginForm").style.display = showRegister ? "none" : "block";
-    document.getElementById("registerForm").style.display = showRegister ? "block" : "none";
-}
-
-function register() {
-    let u = document.getElementById("regUser").value.trim();
-    let p = document.getElementById("regPass").value.trim();
-    let r = document.getElementById("regRole").value;
-
-    if (!u || !p) {
-        alert("Please enter both a username and password.");
-        return;
-    }
-    if (accounts[u]) {
-        alert("This username already exists.");
-        return;
-    }
-
-    accounts[u] = { password: p, role: r };
-    saveToLocalStorage();
-    
-    alert(`Registration Successful! You can now log into your account: ${u}`);
-    document.getElementById("regUser").value = "";
-    document.getElementById("regPass").value = "";
-    toggleAuth(false);
-}
-
-function login(){
-    let u = document.getElementById("user").value.trim();
-    let p = document.getElementById("pass").value;
-
-    if(accounts[u] && accounts[u].password === p){
-        currentUser = u;
-        currentRole = accounts[u].role;
-
-        document.getElementById("authBox").style.display = "none";
-
-        if(currentRole === "admin"){
-            document.getElementById("adminPanel").style.display = "block";
-            updateAdminDashboard();
-        } else {
-            document.getElementById("staffPanel").style.display = "block";
-            document.getElementById("welcomeUser").innerText = "Welcome, " + u;
-            document.getElementById("staffResult").innerText = "";
-            document.getElementById("sales").value = "";
-            updateStaffPanel();
+    async function loadCloudOrders() {
+        try {
+            let response = await fetch(API_URL);
+            if (!response.ok) return [];
+            let result = await response.json();
+            return result.data && Array.isArray(result.data.orders) ? result.data.orders : [];
+        } catch (e) {
+            return JSON.parse(localStorage.getItem('shop_orders_list')) || [];
         }
-    } else {
-        alert("Wrong username or password combination.");
-    }
-}
-
-function logout() {
-    currentUser = "";
-    currentRole = "";
-    document.getElementById("user").value = "";
-    document.getElementById("pass").value = "";
-    document.getElementById("staffPanel").style.display = "none";
-    document.getElementById("adminPanel").style.display = "none";
-    document.getElementById("authBox").style.display = "block";
-}
-
-function updateStaffPanel() {
-    const statusText = document.getElementById("staffStatus");
-    if (activeUsers.has(currentUser)) {
-        document.getElementById("clockInArea").style.display = "none";
-        document.getElementById("clockOutArea").style.display = "block";
-        statusText.innerText = "Status: Currently On Shift 🟢";
-        statusText.style.color = "var(--success)";
-    } else {
-        document.getElementById("clockInArea").style.display = "block";
-        document.getElementById("clockOutArea").style.display = "none";
-        statusText.innerText = "Status: Clocked Out 🔴";
-        statusText.style.color = "var(--text-muted)";
     }
 
-    // Render individual user history table
-    let personalHTML = "";
-    const userLogs = logs.filter(l => l.user === currentUser);
-    userLogs.forEach(l => {
-        let badg = l.type === "CLOCK IN" ? "badge-in" : "badge-out";
-        personalHTML += `
-        <tr>
-            <td><span class="badge ${badg}">${l.type}</span></td>
-            <td>${l.time}</td>
-            <td>${l.sales !== null ? ("$" + l.sales) : "-"}</td>
-        </tr>`;
-    });
-    document.getElementById("staffPersonalLogs").innerHTML = personalHTML || "<tr><td colspan='3'>No history found.</td></tr>";
-}
-
-function clockIn(){
-    if(activeUsers.has(currentUser)) return;
-
-    activeUsers.add(currentUser);
-    logs.unshift({user: currentUser, type: "CLOCK IN", time: new Date().toLocaleString(), sales: null});
-    
-    saveToLocalStorage();
-    document.getElementById("staffResult").innerHTML = "Shift started securely!";
-    updateStaffPanel();
-}
-
-function clockOut(){
-    if(!activeUsers.has(currentUser)) return;
-
-    let s = Number(document.getElementById("sales").value || 0);
-    if(s < 0) {
-        alert("Sales input metrics cannot be below 0.");
-        return;
+    async function saveCloudOrders(ordersArray) {
+        localStorage.setItem('shop_orders_list', JSON.stringify(ordersArray));
+        try {
+            await fetch('https://api.restful-api.dev/objects', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    id: DATA_OBJECT_ID,
+                    name: "Astral Nexus Store Matrix Data",
+                    data: { orders: ordersArray }
+                })
+            });
+        } catch (e) {
+            console.error("Cloud error:", e);
+        }
     }
 
-    if(!salesData[currentUser]) salesData[currentUser] = 0;
-    salesData[currentUser] += s;
+    async function sendOrder(event) {
+        event.preventDefault();
 
-    activeUsers.delete(currentUser);
-    logs.unshift({user: currentUser, type: "CLOCK OUT", time: new Date().toLocaleString(), sales: s});
+        const name = document.getElementById('username').value.trim();
+        const shop = document.getElementById('shopSelect').value;
+        const pay = document.getElementById('payMethod').value;
+        const items = document.getElementById('itemsText').value.trim();
+        const money = Number(document.getElementById('moneyAmount').value || 0);
+        const tip = Number(document.getElementById('tipAmount').value || 0);
+        const statusBox = document.getElementById('status');
 
-    saveToLocalStorage();
-    document.getElementById("staffResult").innerHTML = `Shift concluded. Submitted Sales: $${s}`;
-    document.getElementById("sales").value = "";
-    updateStaffPanel();
-}
+        statusBox.style.display = 'block';
+        statusBox.style.background = 'rgba(0, 240, 255, 0.1)';
+        statusBox.style.borderColor = '#00f0ff';
+        statusBox.style.color = '#00f0ff';
+        statusBox.innerText = 'Sending order to cloud storage...';
 
-function updateAdminDashboard(){
-    let total = 0;
-    for(let i in salesData){
-        total += salesData[i];
+        const total = money + tip;
+        const newEntry = {
+            name: name,
+            shop: shop,
+            pay: pay,
+            items: items,
+            money: money.toFixed(2),
+            tip: tip.toFixed(2),
+            total: total.toFixed(2),
+            date: new Date().toLocaleString()
+        };
+
+        let currentOrders = await loadCloudOrders();
+        currentOrders.unshift(newEntry);
+        await saveCloudOrders(currentOrders);
+
+        statusBox.style.background = 'rgba(16, 185, 129, 0.1)';
+        statusBox.style.borderColor = '#10b981';
+        statusBox.style.color = '#10b981';
+        statusBox.innerText = `Order sent! Total money: $${total.toFixed(2)}.`;
+
+        document.getElementById('shopForm').reset();
+        showMyOrders(currentOrders);
     }
-    document.getElementById("totalSales").innerText = "$" + total;
-    document.getElementById("activeStaff").innerText = activeUsers.size;
-    document.getElementById("totalAccounts").innerText = Object.keys(accounts).length;
 
-    // Render Admin Audit Trail logs
-    let logHTML = "";
-    logs.forEach(l => {
-        let badg = l.type === "CLOCK IN" ? "badge-in" : "badge-out";
-        logHTML += `
-        <tr>
-            <td><strong>${l.user}</strong></td>
-            <td><span class="badge ${badg}">${l.type}</span></td>
-            <td>${l.time}</td>
-            <td>${l.sales !== null ? ("$" + l.sales) : "-"}</td>
-        </tr>`;
-    });
-    document.getElementById("logs").innerHTML = logHTML || "<tr><td colspan='4'>No activity logged yet.</td></tr>";
+    function showMyOrders(list) {
+        const myBox = document.getElementById('myOrdersView');
+        const myList = document.getElementById('myOrdersList');
 
-    // Leaderboard
-    let arr = [];
-    for(let i in salesData){
-        arr.push({name: i, sales: salesData[i]});
+        if (!list || list.length === 0) {
+            myBox.style.display = 'none';
+            return;
+        }
+
+        myBox.style.display = 'block';
+        let html = '';
+        list.slice(0, 3).forEach(o => {
+            html += `<div class="order-item">
+                <strong>${o.shop}</strong> - $${o.total}<br>
+                <span style="color: #a0a0b8;">Items: ${o.items}</span>
+            </div>`;
+        });
+        myList.innerHTML = html;
     }
-    arr.sort((a, b) => b.sales - a.sales);
 
-    let lb = "";
-    arr.forEach((s, i) => {
-        lb += `
-        <tr>
-            <td><strong>#${i + 1}</strong></td>
-            <td>${s.name}</td>
-            <td>$${s.sales}</td>
-        </tr>`;
-    });
-    document.getElementById("leaderboard").innerHTML = lb || "<tr><td colspan='3'>No sales metrics reported.</td></tr>";
-}
+    async function openAdmin() {
+        const pass = document.getElementById('code').value;
+        if (pass === "King") {
+            document.getElementById('mainPanel').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            document.getElementById('code').value = '';
+            
+            const container = document.getElementById('allOrdersList');
+            container.innerHTML = '<div style="text-align:center; color:#a0a0b8; padding:10px;">Fetching global cloud data...</div>';
+            
+            await showAdminOrders();
+        } else {
+            alert('Wrong code');
+        }
+    }
+
+    function closeAdmin() {
+        document.getElementById('adminPanel').style.display = 'none';
+        document.getElementById('mainPanel').style.display = 'block';
+        initialLoad();
+    }
+
+    async function clearOrders() {
+        if (confirm("Delete all orders across the cloud database?")) {
+            await saveCloudOrders([]);
+            showAdminOrders();
+        }
+    }
+
+    async function showAdminOrders() {
+        const list = await loadCloudOrders();
+        const container = document.getElementById('allOrdersList');
+
+        if (list.length === 0) {
+            container.innerHTML = '<div style="text-align:center; color:#a0a0b8; padding:10px;">No orders found</div>';
+            return;
+        }
+
+        let html = '';
+        list.forEach(o => {
+            html += `<div class="order-item" style="background:#171724; padding:10px; margin-bottom:8px; border-radius:6px; border:1px solid #26263b;">
+                <strong>Name:</strong> ${o.name}<br>
+                <strong>Shop:</strong> ${o.shop}<br>
+                <strong>Pay Method:</strong> ${o.pay}<br>
+                <strong>Items:</strong> ${o.items}<br>
+                <strong>Money:</strong> $${o.money} (+ $${o.tip} tip)<br>
+                <strong>Total:</strong> $${o.total}<br>
+                <span style="color:#a0a0b8; font-size:10px;">${o.date}</span>
+            </div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    async function initialLoad() {
+        let list = await loadCloudOrders();
+        showMyOrders(list);
+    }
+
+    window.onload = function() {
+        initialLoad();
+    };
 </script>
 
 </body>
